@@ -1,49 +1,87 @@
-Welcome to EDLM Portal!
+Welcome to the Enterprise Digital Learning Management (EDLM) Portal wiki! This portal serves as a place for centralized learning management through a user interface and multiple backend components. 
 
-EDLM Portal is an enterprise learner platform that uses a Micro-Services design to enable learners to search and discover courses and competencies, curate personal learning collections, and build structured learning plans. It also supports learning applications that align to a user’s military status and role-based pathways.
+EDLM Portal uses a Micro-Services design to enable learners to search and discover courses and competencies, curate personal learning collections, and build structured learning plans. It also supports learning applications that align to a user’s military status and role-based pathways.
 
 # About
 EDLM Portal works as a coordinated set of services:
-* [EDLM-PORTAL](Enterprise-Digital-Learning-Management-Portal-(EDLM-PORTAL)) - provides the learner-facing interface for course discovery, learning plan creation, course collection management, progress tracking, and application submission.
+* [EDLM-PORTAL](Enterprise-Digital-Learning-Management-Portal-UI(EDLM-PORTAL-UI)) - provides the learner-facing interface for course discovery, learning plan creation, course collection management, progress tracking, and application submission. It connects to the Portal Backend and XDS Backend applications.
 * [EDLM-PORTAL-BACKEND](Enterprise-Digital-Learning-Management-Portal-Backend-(EDLM-PORTAL-BACKEND)) - powers the Portal UI with REST APIs for learning plans and learner applications. Integrates xAPI/LRS for course progress tracking and synchronizes learner goals with ELRR Services.
 * [ELRR-SERVICES](Enterprise-Learner-Record-Repository-Services-(ELRR)) - serves as the record system for learner goals, which includes competencies, and learning resources (courses).
-* [XDS](Experience-Discovery-Service-(XDS)) - provides discovery of experiences/courses for end users.
+* [XDS](Experience-Discovery-Service-(XDS)) - provides discovery of experiences/courses for end users that connects the portal to additional backend applications
 * [CASS](Competency-and-Skills-Service-(CASS)) - provides competency frameworks
 
+Users can search for courses and competencies, create course collections, and create individual learning plans. This wiki explains how each backend component is used and where the different types of data are stored.    
+
 ## EDLM Portal System Architecture
-```mermaids
+
+```mermaid
 ---
 title: EDLM Portal Connected Systems
 ---
 graph TD;
         subgraph Legend
-                S1("System")-->|Connected|S2("System");
-                S1-.->|Future Planned|S2;
+                1("System")-->|MVP|2("System");
+                1("System")-.->|Future Planned|2("System");
         end
-        
-        subgraph "EDLM Portal"
+        subgraph External Applications
+                XDS;
+                ELRR[ELRR Services];
+                Moodle;
+                CASS;
+                LRS[SQL LRS];
+        end
+        subgraph EDLM Portal
+                BE[EDLM Portal Backend];
                 UI[EDLM Portal UI];
         end
-        
-        subgraph "Backend Services"
-                PB[Portal Backend];
-                XDS[XDS Backend];
-                ECCR[ECCR/CASS];
-        end
-        
-        subgraph "External Services"
-                ELRR[ELRR Services];
-        end
-        
-        UI-->|API Calls|PB;
-        UI-->|API Calls|XDS;
-        UI-->|API Calls|ECCR;
-        PB-->|Data Services|ELRR;
+        XDS-->|Courses|BE & UI;
+        ELRR-->|Goals|BE;
+        LRS-->|Activities|BE;
+        Moodle-->|Course Status|UI;
+        CASS-->|Competency & Credential|UI & BE;
+        BE-->UI;
 ```
+
 Together, these services provide:
 * **Discovery and catalog access** from connected content sources.
 * **Learning plan management** with goals, competencies, and course selections.
 * **Course collections(interest lists) management** for organizing and saving courses for future reference.
-* **Learner applications** with supporting experience and course evidence.
 * **Progress tracking** through xAPI/LRS integrations for course status.
 * **Administrative and configuration controls** for permissions and connected systems.
+
+## EDLM Portal UI
+
+The EDLM Portal UI is a Next.js-based web application built with React and Tailwind CSS. The goal of this application is to bring together the functionality of different backend applications and give users a one stop shop for learning management. 
+
+The code is currently written to log users in using an authentication token from Platform One. For local development, users can run the portal backend and login to simulate a logged in user on the portal. Once a user is logged, their name will appear in the top right of the page and their role will be determined.  
+
+The portal is equipped to handle two different roles, a leader and a learner. Currently there is only major feature separating these two roles are whether the users sees the "My Learning Summary" tab or the "Leader's Report" tab. These tabs are mostly hard coded with sample data, but with more development time the goal would be to expand these tabs to be live data as well as add some more leader specific functionality. The role of the user is determined by the "manager" flag located in the portal backend. A user has manage set to true when they are added into a group present in the "Manager Group" list under a configuration object. 
+
+The "My Applications" section of the EDLM portal was originally developed on requirements from the Sexual Assault Prevention and Response Office (SAPRO). The complete functionality was never finished so this portion of the application does not function properly. The basic APIs exist of CRUD exist in the backend and the front-end does create applications but once the process passes the code of ethics it no longer makes any backend calls. 
+
+All of the talent manager files located in the repository were a separate portal that was partially developed. None of these files are used in the EDLM Portal but they were never taken out of the repository on the possibility of requirements changing create that portal again. 
+
+## EDLM Portal Backend
+
+The EDLM Portal Backend holds both user data created by the user while using the Portal as well as important configuration objects. There are three configuration objects that someone with admin access or a developer needs to create in order for the portal to function. 
+
+The first configuration object, named simply "Configuration" holds the following variables:
+
+* Target XDS API
+* Target ELRR API
+* Target ELRR API Key
+* Target ECCR API 
+* Manager Group(s)
+* Target XMS API
+* Target LDSS API
+* Org Admin Group(s)
+* LRS Endpoint 
+* LRS Username
+* LRS Password
+* LRS Platform 
+
+The "Configuration" object is vital as it determined where each api call to the specified system needs to be routed in order to work. There can only be one configuration object in the system. It also holds which group or groups are managers. The manager groups establish the user roles as explained above.  
+
+The next configuration object is the "Admin Configurations", this object is not limited to a singular instance. The full purpose of this configuration was never developed but the ability exists in the backend. The goal was to add extra systems (i.e. an XIS) to a specific user or group and have the UI display a link to this system on the side navigation menu. The UI does not access this endpoint or make any api calls but it would exist to give the users who need it a quick way to access the system so it can be configured or adjusted as needed. The admin configurations also have grant the ability to add object level permissions to the users included. 
+
+The final configuration object is the "UI Configuration". There can be only one UI Configuration and it is used to customize the portal title, logo, and welcome message. It holds two text variables and an image. Once an admin creates a configuration object the changes will reflect in the portal. Admins have the ability to edit the object once it is created if they want to make any changes such as a new logo or welcome message. The original idea was to be able to expand this in the future and include items such as extra navigation tab items, custom home page element, etc.  
