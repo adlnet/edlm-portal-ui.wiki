@@ -1,9 +1,25 @@
 ## About
 The open-source Competency and Skills System (CaSS) is designed to serve as a competency management resource for the DoD. It provides an infrastructure enabling competencies, competency frameworks, and competency-based learner models to be managed and accessed independent of any given learning management system, course, training program, or credential.
 
-### Installation
+## [CASS](https://github.com/cassproject/CASS)
+
 [High level documentation](https://docs.cassproject.org)  
 [Developer documentation](https://devs.cassproject.org)
+
+### Installation
+1. Ubuntu/Fedora Linux:
+    ```
+    wget https://raw.githubusercontent.com/cassproject/CaSS/master/scripts/cassInstall.sh
+    chmod +x cassInstall.sh
+    sudo ./cassInstall.sh
+    ```
+    During the installation, you will be asked to select a version to install. Versions are listed at the top of this document.
+
+2. Docker
+    Docker images for standalone instances (based on Ubuntu) and distributed/scalable instances (based on Node and Alpine Linux) can be found at:
+
+    https://hub.docker.com/r/cassproject/cass
+
 
 ### Additional requirements
 This version of CaSS requires an additional elasticsearch container to run alongside it, along with the following environmental arguments:
