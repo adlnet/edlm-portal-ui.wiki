@@ -2,15 +2,15 @@ Welcome to the Enterprise Digital Learning Management (EDLM) Portal wiki! This p
 
 # About 
 
-There is one front end application for the portal:
+There is one front-end application for the portal:
 * [EDLM-Portal](edlm-portal-ui) - connects to the Portal Backend and XDS Backend applications 
 
-<!-- TODO: Number of backend applications the portal connects too  -->
+<!-- TODO: Number of backend applications the portal connects to  -->
 There are _ backend applications for the portal:
-* [EDLM-Portal-Backend](edlm-portal-backend) - hosts EDLM Portal specific data and apis
+* [EDLM-Portal-Backend](edlm-portal-backend) - hosts EDLM Portal specific data and APIs
 * [XDS](ecc-openlxp-xds) - backend application that connects the portal to additional backend applications
 
-Users can search for courses and competencies, create course collections, and create individual learning plans. This wiki page explains how each backend component is used and where the different types of data are stored.    
+Users can search for courses and competencies, create course collections, and create individual learning plans. This wiki explains how each backend component is used and where the different types of data are stored.    
 
 ## EDLM Portal System Architecture
 
@@ -46,11 +46,11 @@ graph TD;
 
 The EDLM Portal UI is a Next.js-based web application built with React and Tailwind CSS. The goal of this application is to bring together the functionality of different backend applications and give users a one stop shop for learning management. 
 
-The code is currently written to log users in using an authentication token from Platform One. For local development, users can run the portal backend and login to simulate a logged in user on the portal. Once a user is logged, their name will appear in the top right of the page and their role wil be determined.  
+The code is currently written to log users in using an authentication token from Platform One. For local development, users can run the portal backend and login to simulate a logged in user on the portal. Once a user is logged, their name will appear in the top right of the page and their role will be determined.  
 
 The portal is equipped to handle two different roles, a leader and a learner. Currently there is only major feature separating these two roles are whether the users sees the "My Learning Summary" tab or the "Leader's Report" tab. These tabs are mostly hard coded with sample data, but with more development time the goal would be to expand these tabs to be live data as well as add some more leader specific functionality. The role of the user is determined by the "manager" flag located in the portal backend. A user has manage set to true when they are added into a group present in the "Manager Group" list under a configuration object. 
 
-The "My Applications" section of the EDLM portal was originally developed on requirements from the Sexual Assault Prevention and Response Office (SAPRO). The complete functionality was never finished so this portion of the application does not function properly. The basic apis exist of CRUD exist in the backend and the front end does create applications but once the process passes the code of ethics it no longer makes any backend calls. 
+The "My Applications" section of the EDLM portal was originally developed on requirements from the Sexual Assault Prevention and Response Office (SAPRO). The complete functionality was never finished so this portion of the application does not function properly. The basic APIs exist of CRUD exist in the backend and the front-end does create applications but once the process passes the code of ethics it no longer makes any backend calls. 
 
 All of the talent manager files located in the repository were a separate portal that was partially developed. None of these files are used in the EDLM Portal but they were never taken out of the repository on the possibility of requirements changing create that portal again. 
 
@@ -75,10 +75,9 @@ The first configuration object, named simply "Configuration" holds the following
 
 The "Configuration" object is vital as it determined where each api call to the specified system needs to be routed in order to work. There can only be one configuration object in the system. It also holds which group or groups are managers. The manager groups establish the user roles as explained above.  
 
-The next configuration object is the "Admin Configurations", which can be more than one.
-<!-- TODO: talk to james to expand on this section -->
+The next configuration object is the "Admin Configurations", this object is not limited to a singular instance. The full purpose of this configuration was never developed but the ability exists in the backend. The goal was to add extra systems (i.e. an XIS) to a specific user or group and have the UI display a link to this system on the side navigation menu. The UI does not access this endpoint or make any api calls but it would exist to give the users who need it a quick way to access the system so it can be configured or adjusted as needed. The admin configurations also have grant the ability to add object level permissions to the users included. 
 
-The final vital configuration object is the "UI Configuration". There can be only one UI Configuration and it is used to customize the portal title, logo, and welcome message. It holds two text variables and an image. Once an admin creates a configuration object the changes will reflect in the portal. Admins have the ability to edit the object once it is created if they wanted to make any changes such as a new logo or welcome message. 
+The final configuration object is the "UI Configuration". There can be only one UI Configuration and it is used to customize the portal title, logo, and welcome message. It holds two text variables and an image. Once an admin creates a configuration object the changes will reflect in the portal. Admins have the ability to edit the object once it is created if they want to make any changes such as a new logo or welcome message. The original idea was to be able to expand this in the future and include items such as extra navigation tab items, custom home page element, etc.  
 
 
 
