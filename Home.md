@@ -5,10 +5,11 @@ EDLM Portal uses a Micro-Services design to enable learners to search and discov
 # About
 EDLM Portal works as a coordinated set of services:
 * [EDLM-PORTAL](Enterprise-Digital-Learning-Management-Portal-UI(EDLM-PORTAL-UI)) - provides the learner-facing interface for course discovery, learning plan creation, course collection management, progress tracking, and application submission. It connects to the Portal Backend and XDS Backend applications.
-* [EDLM-PORTAL-BACKEND](Enterprise-Digital-Learning-Management-Portal-Backend-(EDLM-PORTAL-BACKEND)) - powers the Portal UI with REST APIs for learning plans and learner applications. Integrates xAPI/LRS for course progress tracking and synchronizes learner goals with ELRR Services.
+* [EDLM-PORTAL-BACKEND](Enterprise-Digital-Learning-Management-Portal-Backend-(EDLM-PORTAL-BACKEND)) - provides the Portal UI with REST APIs for learning plans and learner applications. Integrates xAPI/LRS for course progress tracking and synchronizes learner goals with ELRR Services.
 * [ELRR-SERVICES](Enterprise-Learner-Record-Repository-Services-(ELRR)) - serves as the record system for learner goals, which includes competencies, and learning resources (courses).
-* [XDS](Experience-Discovery-Service-(XDS)) - provides discovery of experiences/courses for end users that connects the portal to additional backend applications
-* [CASS](Competency-and-Skills-Service-(CASS)) - provides competency frameworks
+* [XDS](Experience-Discovery-Service-(XDS)) - provides discovery of experiences/courses for end users that connects the portal to additional backend applications.
+* [CASS](Competency-and-Skills-Service-(CASS)) - provides competency frameworks.
+* [SQL-LRS](SQL-Learning-Record-Store(SQL-LRS)) - provides a persistent store for xAPI statements and associated attachments and documents.
 
 Users can search for courses and competencies, create course collections, and create individual learning plans. This wiki explains how each backend component is used and where the different types of data are stored.    
 
@@ -57,7 +58,9 @@ The code is currently written to log users in using an authentication token from
 
 The portal is equipped to handle two different roles, a leader and a learner. Currently there is only major feature separating these two roles are whether the users sees the "My Learning Summary" tab or the "Leader's Report" tab. These tabs are mostly hard coded with sample data, but with more development time the goal would be to expand these tabs to be live data as well as add some more leader specific functionality. The role of the user is determined by the "manager" flag located in the portal backend. A user has manage set to true when they are added into a group present in the "Manager Group" list under a configuration object. 
 
-The "My Applications" section of the EDLM portal was originally developed on requirements from the Sexual Assault Prevention and Response Office (SAPRO). The complete functionality was never finished so this portion of the application does not function properly. The basic APIs exist of CRUD exist in the backend and the front-end does create applications but once the process passes the code of ethics it no longer makes any backend calls. 
+The "My Applications" section of the EDLM portal was originally developed on requirements from the Sexual Assault Prevention and Response Office (SAPRO). The complete functionality was never finished so this portion of the application does not function properly. The basic APIs exist of CRUD exist in the backend and the front-end does create applications but once the process passes the code of ethics it no longer makes any backend calls.
+
+The portal tracks user learning activities using the Experience API (xAPI). It sends xAPI statements to the EDLM Portal Backend, which stores them in SQL-LRS. Currently, tracked activities include searches (`searched`), saved searches (`saved`), curated lists (`curated`), shared collections (`shared`), and explored courses (`explored`). The Portal UI also gets course completion, in-progress, and enrolled status data from SQL-LRS through the Portal Backend.
 
 All of the talent manager files located in the repository were a separate portal that was partially developed. None of these files are used in the EDLM Portal but they were never taken out of the repository on the possibility of requirements changing create that portal again. 
 
