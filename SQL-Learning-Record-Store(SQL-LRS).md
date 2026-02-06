@@ -11,7 +11,7 @@ A Learning Record Store (LRS) is a persistent store for xAPI statements and asso
 - Support for BI platforms like [Apache Superset](https://github.com/yetanalytics/lrsql/blob/main/doc/superset.md)
 - [Reactions](https://github.com/yetanalytics/lrsql/blob/main/doc/reactions.md)
 
-### How to uae SQL-LRS
+### How to use SQL-LRS
 SQL LRS admin accounts can be created using the user interface (see [Getting Started](https://github.com/yetanalytics/lrsql/blob/main/doc/startup.md)) or API calls (see [Endpoints](https://github.com/yetanalytics/lrsql/blob/main/doc/endpoints.md)). Accounts can be used to create or access SQL LRS credentials. These credentials, which consist of an API key, a secret API key, and their scopes ([described in the xAPI spec](https://github.com/adlnet/xAPI-Spec/blob/master/xAPI-Communication.md#42-oauth-10-authorization-scope)), are then used as headers for LRS-specific methods to authenticate and authorize the request sender.
 
 ### Configuration

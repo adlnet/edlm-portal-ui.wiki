@@ -36,4 +36,4 @@ This version of CaSS requires an additional elasticsearch container to run along
 - `CASS_OIDC_SECRET=secret` secret from your keycloak client Optional
 - `CASS_OIDC_BASE_URL=http://localhost/` where to redirect after login Optional
 
-Finally, the port desgignated in "PORT" needs to be opened up
+Finally, the port designated in "PORT" needs to be opened up
