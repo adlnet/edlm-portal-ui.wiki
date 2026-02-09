@@ -1,7 +1,7 @@
 ## About
 A Learning Record Store (LRS) is a persistent store for xAPI statements and associated attachments and documents. The full LRS specification can be found in Part 3 of the [xAPI specification](https://github.com/adlnet/xAPI-Spec/blob/master/xAPI-Communication.md). SQL LRS is distinct from other LRSs developed at Yet Analytics for being SQL-based and supporting multiple SQL database management systems (DBMSs) like SQLite and Postgres.
 
-## [SQL-LRS](https://github.com/adlnet/ecc-openlxp-xds)
+## [SQL-LRS](https://github.com/yetanalytics/lrsql)
 
 ### Features
 - A user interface that features API credential management, admin account management, statement browsing and management, and LRS monitoring
