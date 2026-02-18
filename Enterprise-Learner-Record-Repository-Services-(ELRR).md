@@ -5,6 +5,11 @@ The Enterprise Learner Record Repository Services (ELRR Services) houses the Lea
 
 There are database dependencies, but there's a [repo with a docker-compose](https://github.com/adlnet/elrr-dockercompose) that resolves the db locally.
 
+## Role in EDLM
+
+The Enterprise Learner Record Repository Services (ELRR Services) serves as the record system for learner goals within the EDLM Portal system. It stores competencies and learning resources (courses) that a learner has set as goals. The [EDLM Portal Backend](Enterprise-Digital-Learning-Management-Portal-Backend-(EDLM-PORTAL-BACKEND)) connects to ELRR via its Learner API, using the Target ELRR API and Target ELRR API Key defined in the Portal Backend's Configuration object. The Portal Backend synchronizes learner goals with ELRR, allowing the [EDLM Portal UI](Enterprise-Digital-Learning-Management-Portal-UI(EDLM-PORTAL-UI)) to display and manage a learner's goals, including the competencies and courses within their learning plans.
+
+
 ## API Inventory
 The API Endpoints are documented interactively by swagger/openapi. Launch the application (locally or otherwise) and go to:
 
